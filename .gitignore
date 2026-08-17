@@ -1,3 +1,12 @@
 .DS_Store
 .idea
 .git
+.venv
+/uv.lock
+/__pycache__/
+/src/manim_geo/__pycache__/
+/src/manim_geo/Compass/__pycache__/
+/src/manim_geo/Compass/animations/__pycache__/
+/src/manim_geo/Ruler/__pycache__/
+/src/manim_geo/Ruler/animations/__pycache__/
+/media/

@@ -1,0 +1,17 @@
+[project]
+name = "manim-geo"
+version = "0.1.0"
+description = "A Manim plugin for compass and ruler"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "manim>=0.21.0",
+    "numpy>=1.21.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project.entry-points."manim.plugins"]
+"manim_geo" = "manim_geo"
