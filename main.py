@@ -1,8 +1,6 @@
 from manim import *
 import numpy as np
 from manim_geo import *
-from manim_geo.Ruler.animations.TransformRuler import TransformRuler
-
 
 class MyScene(Scene):
     def construct(self):
