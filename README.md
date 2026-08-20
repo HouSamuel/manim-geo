@@ -6,6 +6,13 @@
 - 圆规，可以控制圆规到指定位置，或者用圆规画一个弧
 - 尺子，也可以控制尺子到指定位置，或者用尺子画一个线段
 
+## 示例
+
+
+https://github.com/user-attachments/assets/f061fa8c-227e-4126-99ab-0978279de7c2
+
+
+
 ## 如何使用
 目前建议直接克隆仓库，后面会尝试支持`pip`安装\
 在`main.py`中直接`from manim_geo import *`就行了\
