@@ -1,2 +1,2 @@
-from .core import *
+from .core import Ruler
 from .animations import *
