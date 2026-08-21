@@ -1,14 +1,14 @@
 from manim import *
-import numpy as np
+
 
 class Compass(VGroup):
     def __init__(
-        self,
-        a: Dot | np.ndarray,
-        b: Dot | np.ndarray,
-        radius: int | float,
-        direction: np.ndarray,
-        **kwargs
+            self,
+            a: Dot | np.ndarray,
+            b: Dot | np.ndarray,
+            radius: int | float,
+            direction: np.ndarray,
+            **kwargs
     ):
         """
         初始化圆规。
@@ -21,7 +21,7 @@ class Compass(VGroup):
         super().__init__(**kwargs)
 
         # 辅助占位对象
-        self.needle = Dot(np.array([0, 0, 0])).set_opacity(0)
+        self.niddle = Dot(np.array([0, 0, 0])).set_opacity(0)
         self.pen = Dot(np.array([0, 0, 0])).set_opacity(0)
         self.radius = 1
         self.direction = NORMAL
@@ -37,30 +37,30 @@ class Compass(VGroup):
 
         self.update_params(a, b, radius, direction)
         self.update_objects()
-        if self.needle not in self.submobjects:
+        if self.niddle not in self.submobjects:
             self.add(
                 self.leg_1,
                 self.leg_2,
                 self.circle_1,
                 self.circle_2,
                 self.line,
-                self.needle,
+                self.niddle,
                 self.pen,
                 self.head,
             )
 
     def update_params(
-        self,
-        a: Dot | np.ndarray,
-        b: Dot | np.ndarray,
-        radius: int | float,
-        direction: np.ndarray,
+            self,
+            a: Dot | np.ndarray,
+            b: Dot | np.ndarray,
+            radius: int | float,
+            direction: np.ndarray,
     ):
         if a is not None:
             if isinstance(a, Dot):
-                self.needle.become(a.copy()).set_opacity(0)
+                self.niddle.become(a.copy()).set_opacity(0)
             elif isinstance(a, (list, tuple, np.ndarray)):
-                self.needle.become(Dot(np.array(a)).copy()).set_opacity(0)
+                self.niddle.become(Dot(np.array(a)).copy()).set_opacity(0)
             else:
                 raise ValueError("a must be a Dot or np.ndarray")
 
@@ -94,7 +94,7 @@ class Compass(VGroup):
 
     def update_objects(self):
         pos_a = np.array(
-            self.needle.get_center() if isinstance(self.needle, Dot) else self.needle
+            self.niddle.get_center() if isinstance(self.niddle, Dot) else self.niddle
         )
         pos_b = np.array(
             self.pen.get_center() if isinstance(self.pen, Dot) else self.pen
@@ -110,7 +110,7 @@ class Compass(VGroup):
         line_obj = self._calc_line()
         if line_obj is not None:
             self.line.become(line_obj)
-        leg1 = self._calc_polygon(self.needle, RED)
+        leg1 = self._calc_polygon(self.niddle, RED)
         leg2 = self._calc_polygon(self.pen, YELLOW)
         if leg1 is not None:
             self.leg_1.become(leg1)
@@ -119,7 +119,7 @@ class Compass(VGroup):
 
     def _calc_head(self):
         # vibe coding 的头部位置返回，我看不懂，不建议改
-        a = np.array(self.needle.get_center())
+        a = np.array(self.niddle.get_center())
         b = np.array(self.pen.get_center())
         r = self.radius
         ab_vec = b - a
@@ -173,7 +173,7 @@ class Compass(VGroup):
         return c1, c2
 
     def _calc_line(self):
-        a = self.needle.get_center()
+        a = self.niddle.get_center()
         b = self.pen.get_center()
         mid_point = (a + b) / 2
         center = self.head.get_center()
@@ -201,7 +201,7 @@ class Compass(VGroup):
         # vibe coding 我根本看不懂，不建议改
         a = np.array(point_obj.get_center())
         b = np.array(self.head.get_center())
-        mid_point = np.array((self.needle.get_center() + self.pen.get_center()) / 2)
+        mid_point = np.array((self.niddle.get_center() + self.pen.get_center()) / 2)
         r = self.radius
 
         ab_vec = b - a
@@ -234,3 +234,20 @@ class Compass(VGroup):
             fill_opacity=0.7,
             stroke_opacity=0,
         )
+
+
+from .animations import *
+
+Compass.MoveNiddle = MoveCompassNiddle
+Compass.MovePen = MoveCompassPen
+Compass.Rotate = RotateCompass
+Compass.RotateTo = RotateCompassTo
+
+Compass.Create = CreateCompass
+Compass.Transform = TransformCompass
+Compass.Set = SetCompass
+Compass.Put = PutCompass
+
+Compass.DrawArc = DrawArcWithCompass
+Compass.PutAway = PutAwayCompass
+Compass.PrepareEntrance = PrepCompassEntrance

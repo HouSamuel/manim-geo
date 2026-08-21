@@ -1,5 +1,7 @@
 from manim import AnimationGroup, Create, Scene
+
 from ..core import Ruler
+
 
 class CreateRuler(AnimationGroup):
     """
@@ -25,5 +27,5 @@ class CreateRuler(AnimationGroup):
         # 移除所有 object
         for submob in self.ruler:
             scene.remove(submob)
-        scene.add(self.ruler) # 添加VGroup
-        self.ruler.update_objects() # 刷新一次
+        scene.add(self.ruler)  # 添加VGroup
+        self.ruler.update_objects()  # 刷新一次

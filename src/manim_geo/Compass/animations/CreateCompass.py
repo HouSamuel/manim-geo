@@ -1,5 +1,7 @@
 from manim import AnimationGroup, Create, Scene
+
 from ..core import Compass
+
 
 class CreateCompass(AnimationGroup):
     """
@@ -25,5 +27,5 @@ class CreateCompass(AnimationGroup):
         # 移除所有 object
         for submob in self.compass:
             scene.remove(submob)
-        scene.add(self.compass) # 添加VGroup
-        self.compass.update_objects() # 刷新一次
+        scene.add(self.compass)  # 添加VGroup
+        self.compass.update_objects()  # 刷新一次

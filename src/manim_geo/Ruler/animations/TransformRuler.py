@@ -1,5 +1,7 @@
-from manim import Transform , Dot
+from manim import Transform, Dot
+
 from ..core import Ruler
+
 
 class TransformRuler(Transform):
     """
@@ -24,9 +26,9 @@ class TransformRuler(Transform):
     ):
         old = ruler.copy()
         ruler.update_params(
-            base = base,
-            theta = theta,
-            size = size,
+            base=base,
+            theta=theta,
+            size=size,
         )
         ruler.update_objects()
         new = ruler.copy()

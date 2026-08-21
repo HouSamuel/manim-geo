@@ -1,6 +1,8 @@
 from manim import Rotate
 from numpy import deg2rad
+
 from ..core import Ruler
+
 
 class RotateRulerTo(Rotate):
     """
@@ -13,11 +15,11 @@ class RotateRulerTo(Rotate):
     """
 
     def __init__(
-        self,
-        ruler: Ruler,
-        angle_degree: float | int,
-        run_time: float | int = 0.5,
-        **kwargs
+            self,
+            ruler: Ruler,
+            angle_degree: float | int,
+            run_time: float | int = 0.5,
+            **kwargs
     ):
         angle = angle_degree - ruler.theta
         super().__init__(

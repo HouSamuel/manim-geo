@@ -1,8 +1,10 @@
 from manim import Rotate
 from numpy import deg2rad
+
 from ..core import Ruler
 
-class RotateRulerFor(Rotate):
+
+class RotateRuler(Rotate):
     """
     绕基准点旋转尺子，旋转指定度数。
     Args:
@@ -13,11 +15,11 @@ class RotateRulerFor(Rotate):
     """
 
     def __init__(
-        self,
-        ruler: Ruler,
-        angle_degree: float | int,
-        run_time: float | int = 0.5,
-        **kwargs
+            self,
+            ruler: Ruler,
+            angle_degree: float | int,
+            run_time: float | int = 0.5,
+            **kwargs
     ):
         super().__init__(
             ruler,

@@ -1,6 +1,8 @@
 from manim import Animation, RIGHT, LEFT, UP, DOWN
 from numpy import array, array_equal
+
 from ..core import Compass
+
 
 class PrepCompassEntrance(Animation):
     """
@@ -15,7 +17,7 @@ class PrepCompassEntrance(Animation):
                  compass: Compass,
                  direction: array = RIGHT,
                  **kwargs,
-            ):
+                 ):
         super().__init__(compass, **kwargs)
         self.compass = compass
         self.direction = direction
@@ -23,7 +25,7 @@ class PrepCompassEntrance(Animation):
     def begin(self):
         pass
 
-    def interpolate(self, alpha):
+    def interpolate(self, alpha ):
         # 在 alpha=1 时执行一次
         if alpha == 1:
             from manim import config

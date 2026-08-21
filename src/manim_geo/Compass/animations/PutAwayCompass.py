@@ -1,6 +1,8 @@
 from manim import Transform, RIGHT, LEFT, UP, DOWN, NORMAL
 from numpy import array, array_equal
+
 from ..core import Compass
+
 
 class PutAwayCompass(Transform):
     """
@@ -11,14 +13,15 @@ class PutAwayCompass(Transform):
         run_time    播放时间
         **kwargs
     """
+
     # TODO 需要一个方式收纳圆规到屏幕边缘，而不是直接移除
 
     def __init__(
-        self,
-        compass: Compass,
-        direction: array_equal = RIGHT,
-        run_time: float | int = 0.5,
-        **kwargs
+            self,
+            compass: Compass,
+            direction: array_equal = RIGHT,
+            run_time: float | int = 0.5,
+            **kwargs
     ):
         from manim import config
         center = compass.get_center()
@@ -36,8 +39,8 @@ class PutAwayCompass(Transform):
         target = compass.copy()
         target.shift(array([dx, dy, 0]))
         target.update_params(
-            a=target.needle.get_center(),
-            b=target.needle.get_center() + direction * 0.1,
+            a=target.niddle.get_center(),
+            b=target.niddle.get_center() + direction * 0.1,
             radius=compass.radius,
             direction=NORMAL if array_equal(direction, RIGHT) else LEFT
         )

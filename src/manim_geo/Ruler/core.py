@@ -1,5 +1,5 @@
 from manim import *
-import numpy as np
+
 
 class Ruler(VGroup):
     config = {
@@ -92,3 +92,17 @@ class Ruler(VGroup):
         temp_line.rotate((np.deg2rad(self.theta)), about_point=self.base.get_center())
         self.rect.become(temp_rect)
         self.line.become(temp_line)
+
+
+from .animations import *
+
+Ruler.Move = MoveRuler
+Ruler.Rotate = RotateRuler
+Ruler.RotateTo = RotateRulerTo
+
+Ruler.Create = CreateRuler
+Ruler.Transform = TransformRuler
+Ruler.SetToLine = SetRulerToLine
+Ruler.PutToLine = PutRulerToLine
+
+Ruler.DrawLine = DrawLineWithRuler

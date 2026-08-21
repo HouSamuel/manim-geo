@@ -1,6 +1,8 @@
-from manim import Animation, Line
 import numpy as np
+from manim import Animation, Line
+
 from ..core import Ruler
+
 
 class SetRulerToLine(Animation):
     """
@@ -13,15 +15,14 @@ class SetRulerToLine(Animation):
         run_time: 动画播放时间
         **kwargs: 其他参数
     """
-    # TODO 增加对 size 参数变换的支持
 
     def __init__(
-        self,
-        ruler: Ruler,
-        line: Line,
-        size: float | int | None = None,
-        run_time: float | int = 0.5,
-        **kwargs
+            self,
+            ruler: Ruler,
+            line: Line,
+            size: float | int | None = None,
+            run_time: float | int = 0.5,
+            **kwargs
     ):
         self.ruler = ruler
         self.line = line

@@ -1,8 +1,10 @@
 from manim import Rotate
 from numpy import deg2rad
+
 from ..core import Compass
 
-class RotateCompassFor(Rotate):
+
+class RotateCompass(Rotate):
     """
     绕针尖旋转圆规，旋转指定度数。
     Args:
@@ -13,16 +15,16 @@ class RotateCompassFor(Rotate):
     """
 
     def __init__(
-        self,
-        compass: Compass,
-        angle_degree: float | int,
-        run_time: float | int = 0.5,
-        **kwargs
+            self,
+            compass: Compass,
+            angle_degree: float | int,
+            run_time: float | int = 0.5,
+            **kwargs
     ):
         super().__init__(
             compass,
             deg2rad(angle_degree),
-            about_point=compass.needle.get_center(),
+            about_point=compass.niddle.get_center(),
             run_time=run_time,
             **kwargs
         )

@@ -1,8 +1,10 @@
 from manim import Transform, Dot
 from numpy import array
+
 from ..core import Ruler
 
-class MoveRulerTo(Transform):
+
+class MoveRuler(Transform):
     """
     移动尺子使到达目标位置。
     Args:
@@ -11,7 +13,6 @@ class MoveRulerTo(Transform):
         run_time    播放时间
         **kwargs
     """
-    # TODO 不使用 transform ，使用shift
 
     def __init__(
             self,

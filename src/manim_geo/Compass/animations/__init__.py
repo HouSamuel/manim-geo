@@ -1,12 +1,11 @@
-from .MoveCompassNeedleTo import MoveCompassNeedleTo
-from .MoveCompassPenTo import MoveCompassPenTo
-from .RotateCompassFor import RotateCompassFor
-from .RotateCompassTo import RotateCompassTo
-
 from .CreateCompass import CreateCompass
-from .TransformCompass import TransformCompass
-from .SetCompassTo import SetCompassTo
-
 from .DrawArcWithCompass import DrawArcWithCompass
-from .PutAwayCompass import PutAwayCompass
+from .MoveCompassNiddle import MoveCompassNiddle
+from .MoveCompassPen import MoveCompassPen
 from .PrepCompassEntrance import PrepCompassEntrance
+from .PutAwayCompass import PutAwayCompass
+from .PutCompass import PutCompass
+from .RotateCompass import RotateCompass
+from .RotateCompassTo import RotateCompassTo
+from .SetCompass import SetCompass
+from .TransformCompass import TransformCompass

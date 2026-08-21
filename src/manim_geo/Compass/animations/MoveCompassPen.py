@@ -1,8 +1,10 @@
 from manim import Transform, Dot
 from numpy import array
+
 from ..core import Compass
 
-class MoveCompassPenTo(Transform):
+
+class MoveCompassPen(Transform):
     """
     移动圆规使 * 笔尖 * 到达目标位置。
     Args:
@@ -11,12 +13,11 @@ class MoveCompassPenTo(Transform):
         run_time    播放时间
         **kwargs
     """
-    # TODO 不使用 transform ，使用shift
 
     def __init__(
             self,
             compass: Compass,
-            target,
+            target: Dot | array,
             run_time: float | int = 0.5,
             **kwargs
     ):

@@ -1,6 +1,8 @@
 from manim import Rotate, Line
 from numpy import deg2rad, rad2deg
+
 from ..core import Compass
+
 
 class RotateCompassTo(Rotate):
     """
@@ -13,17 +15,17 @@ class RotateCompassTo(Rotate):
     """
 
     def __init__(
-        self,
-        compass: Compass,
-        angle_degree: float | int,
-        run_time: float | int = 0.5,
-        **kwargs
+            self,
+            compass: Compass,
+            angle_degree: float | int,
+            run_time: float | int = 0.5,
+            **kwargs
     ):
-        angle = angle_degree - rad2deg(Line(compass.needle, compass.pen).get_angle())
+        angle = angle_degree - rad2deg(Line(compass.niddle, compass.pen).get_angle())
         super().__init__(
             compass,
             deg2rad(angle),
-            about_point=compass.needle.get_center(),
+            about_point=compass.niddle.get_center(),
             run_time=run_time,
             **kwargs
         )
