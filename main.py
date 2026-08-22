@@ -1,8 +1,8 @@
-from PIL.GifImagePlugin import get_interlace
 from manim import *
-import numpy as np
 from manim_extensions import CircleInt
+
 from manim_geo import *  # 确保已导入 Compass 和 Ruler 以及所有绑定
+
 
 class CompassAndRuler(MovingCameraScene):
     def construct(self):
